@@ -1,0 +1,229 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.92in,bottom=0.90in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{23,49,72}
+\definecolor{accent}{RGB}{0,100,102}
+\definecolor{pale}{RGB}{235,245,244}
+\definecolor{muted}{RGB}{71,92,108}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=ink]{hyperref}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\color{ink}\Large\bfseries\raggedright #1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\keyline}[1]{\par\medskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{\small\color{ink}#1}}\endgroup\par}
+\newcommand{\legend}[2]{\par{\small\color{muted}\textbf{#1.} #2\par}}
+\makeatletter
+\def\ps@proof{\def\@oddhead{\footnotesize\color{muted}\sffamily ANTIVIRAL IMMUNITY IN HUMAN STUDIES\hfil VERSION 2}\let\@evenhead\@oddhead\def\@oddfoot{\footnotesize\color{muted}\sffamily Tom Maciejewski\hfil 13 December 2026\hfil\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{proof}
+\title{What can human antiviral measurements reveal about early cancer surveillance?}
+\author{Tom Maciejewski}
+\date{13 December 2026}
+\hypersetup{pdftitle={What can human antiviral measurements reveal about early cancer surveillance?},pdfauthor={Tom Maciejewski},pdfsubject={Version 2}}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent} QUANTITATIVE BIOLOGY \hfill VERSION 2}\par
+{\color{accent}\hrule height 1pt}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}\raggedright What can human antiviral measurements reveal about early cancer surveillance?\par}
+\vspace{2pt}
+{\sffamily Tom Maciejewski \hfill 13 December 2026}\par
+\smallskip
+{\sffamily\bfseries\color{accent} Abstract}\par
+Do antiviral blood responses reveal immune surveillance of emerging cancers? We quantified the comparisons possible in two published studies. In the Swiss HIV Cohort, each of six people who later developed primary central nervous system lymphoma had a lower fraction of visits with detectable Epstein-Barr virus responses than every matched control in their set. With equal weight per set, the fractions averaged 1.9\% in cases and 80.5\% in controls. Holding case rank totals for CD4 count and HIV RNA fixed left 18 of 2,304 possible case assignments. The smallest possible two-sided $P$ value was then 0.111. In a skin cancer cohort, three of 30 participants had a blood response matching a papillomavirus type detected in tissue. With response breadth and type totals fixed within transplant groups, only two to four matches were possible. Even four gave a one-sided $P$ value of 0.464 for enrichment. Only two of 27 participants with carcinoma genotyping had one of the four tested types in their tumor. Neither responded to any of the four, making tumor matches impossible. Whether pre-existing local antiviral memory alters the fate of emerging abnormal cells remains unknown.
+
+\heading{Two questions about specificity}
+Antiviral memory could help immune cells recognize an abnormal cell displaying a familiar viral antigen. Studies of highly mutated skin motivate that possibility \cite{son}. Loss of previously detectable Epstein-Barr virus (EBV) responses has also been studied before lymphoma in people with HIV \cite{piriou}. A low response before diagnosis could reflect general immune dysfunction or occult disease.
+
+We selected two examples after publication. Gasser et al.\ measured EBV responses before lymphoma diagnosis \cite{gasser}. Oh et al.\ compared blood responses with human papillomavirus (HPV) genotypes in skin specimens \cite{oh}. The first study offers timing, the second a comparison of viral types. We analyze them separately. They address different cancers, and neither directly measures surveillance of a nascent clone.
+
+\keyline{\textbf{Question for each study.} With the observed clinical and laboratory data held fixed, how different could the comparison have looked?}
+
+\newpage
+\heading{EBV responses before lymphoma diagnosis}
+\lead{Source and endpoint.} In the Swiss HIV Cohort, six participants later developed primary central nervous system lymphoma. Gasser et al.\ (Study Design and Table 1) matched each to two or three HIV-positive controls, 16 in total, on demographic and clinical features including treatment, follow-up and the closest available CD4 counts and HIV viral loads \cite{gasser}. We excluded 11 unmatched HIV-negative donors. The cases' blood measurements spanned 0.5 to 4.7 years before diagnosis.
+
+The original Statistical Analysis section defines an absent response by a median of zero across visits. Under that rule the authors identified zero of six cases and 13 of 16 controls as EBV responders (Results and Figure 1B). We instead asked how often each person had a detectable response, including occasional positive visits. For each person let $f$ be the fraction of tested visits with a maximum processed spot-forming cell count above zero in supplementary Table S2, a measure of EBV-specific CD4 T-cell function.
+
+We read 105 observations, preserving the three control bands in Table S2 and checking their lengths against Table 1 in published order. Equal visit counts cannot confirm identities within a set. Permuting controls within a set leaves the minimum and mean below unchanged. Calendar dates were unavailable. The fraction describes sampled visits and gives no estimate of how long a response persisted between them.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+People in set & Case fraction & Lowest control fraction & Mean control fraction\\
+\midrule
+3 & 1/9 & 7/11 & 9/11\\
+3 & 0 & 2/3 & 5/6\\
+4 & 0 & 1/5 & 11/15\\
+4 & 0 & 1/3 & 7/9\\
+4 & 0 & 4/11 & 26/33\\
+4 & 0 & 7/11 & 29/33\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 1}{Calculated from Gasser et al., Tables 1 and S2 \cite{gasser}. Each row is one matched set, sorted by size and mean control fraction. Every case is strictly below its lowest control.}
+
+One case had a positive visit despite a median of zero. Giving the six sets equal weight, the case mean was $1/54$ and the control mean $4781/5940$, a gap of 78.64 percentage points. The original responder association belongs to Gasser et al. The within-set ordering and its sensitivity to conditioning are the focus here.
+
+\newpage
+\heading{How much information survives conditioning?}
+\lead{Exact comparison.} There are $4^4\times 3^2=2{,}304$ ways to choose one case per set. We sum the six selected fractions. For a set of size $n$ with sum $S$, choosing fraction $f$ gives a control mean minus case gap of $(S-nf)/(n-1)$. Increasing $f$ decreases the gap by $n/(n-1)$ times that increase. Because each observed case is the unique minimum, its assignment both minimizes the summed score and maximizes the equal-set mean gap. Other assignments can rank differently.
+
+We double the smaller inclusive tail, capped at one. For the binary median rule, three sets allow two tied minima apiece, giving eight minimizing assignments and a doubled tail of $16/2304=0.00694$. The visit fraction has one minimizing assignment. The comparison was chosen after inspection and cannot establish diagnostic superiority.
+
+\lead{Clinical conditioning.} For each covariate, rank people within a set from zero with midranks for ties. For assignment $a$ let $T(a)$ collect the summed ranks of its cases. Under a conditional logistic null with common additive log-odds slopes $\beta$ per rank, the probability of $a$ given one case per set is proportional to $\exp\{\beta^\top T(a)\}$ \cite{mehta}. Holding the selected totals fixed therefore gives uniform weights. This sensitivity model preserves rank totals across sets. It does not equate clinical values within sets.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Case rank totals held fixed & All sets & Doubled tail & Biopsy subset\\
+\midrule
+None & 2,304 & 0.00087 & 192\\
+Median HIV RNA & 138 & 0.01449 & 19\\
+Median CD4 count & 230 & 0.00870 & 24\\
+Visits & 174 & 0.01149 & 10\\
+HIV RNA and CD4 count & 18 & 0.11111 & 3\\
+Both clinical measures and visits & 3 & 0.66667 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 2}{Numbers of retained assignments for six sets and the four biopsy-confirmed sets. Tails refer to the six-set visit fraction. The observed assignment remains the unique minimum.}
+
+With $m$ retained assignments the smallest doubled tail is $\min(1,2/m)$. Reaching 0.05 requires at least 40 assignments. The observed ordering is unchanged when only 18 remain. This limit neither identifies confounding nor rules out an association. Clinical summaries and sampling frequency could respond to underlying illness.
+
+\newpage
+\heading{Which HPV types could match?}
+\lead{Participants and assays.} Oh et al.\ tabulated 28 transplant recipients and 10 other participants with prior cutaneous squamous cell carcinoma (SCC) \cite{oh}. We excluded four healthy family members. Using the threshold in Table 2, a positive blood response required more than ten spot-forming units per million cells for E6/E7 of HPV type 8, 17, 49 or 98. Applying this rule to Table 4 reproduced the respective type totals of 2, 8, 1 and 4 among recipients and 1, 2, 2 and 0 among the other participants.
+
+The program checks the order of the specimen and response columns. We treated a recorded zero as a tested specimen without a detected type and NA (labeled not applicable) as unavailable. We retained tested results outside the four-type panel as having no panel target. A person has an opportunity to match if at least one included specimen contains DNA of a panel type and the blood responds to at least one panel type. A match additionally requires that the types coincide. We count people once per analysis.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Specimens considered & Tested & DNA & Response & Both & Match\\
+\midrule
+Any site & 30 & 10 & 13 & 4 & 3\\
+Any site if SCC tested & 27 & 9 & 10 & 3 & 2\\
+SCC only & 27 & 2 & 10 & 0 & 0\\
+Eyebrow hair only & 24 & 7 & 13 & 3 & 2\\
+Wart only & 10 & 2 & 4 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 3}{Reconstruction from Oh et al., Table 4 \cite{oh}. DNA and response refer to any of the four tested types. The \emph{Both} column counts opportunities. Participants overlap across rows.}
+
+\lead{Why two totals appear.} The Results paragraph introducing Tables 3 and 4 reports two concordant participants. Applying the Table 4 concordance criterion across all tested sites yields three, all HPV17, two in eyebrow hair and one in a wart. Restricting eligibility to those with carcinoma genotyping while retaining all their sites yields two. That rule could explain the difference. We cannot establish which eligibility rule the authors intended.
+
+\keyline{\textbf{The same 27 people give two different answers.} Including all their specimens gives two matches. Considering only carcinomas gives zero. Neither of the two people with panel DNA in a carcinoma responded in blood to any panel type.}
+
+\newpage
+\heading{How surprising could a match be?}
+\lead{A bound without a probability model.} Among 24 transplant recipients with a tested site, nine responded to at least one type. Seven of these nine responded to HPV17. Four of the nine had panel DNA in tissue, and HPV17 was their only panel target. Two sets of sizes seven and four in nine people must overlap in at least $7+4-9=2$ and at most four people. The six nontransplant participants with genotyping added no opportunities. Thus two of the three observed matches were unavoidable given these totals.
+
+\lead{Conditional model.} Within each transplant stratum we fixed each person's number of reactive types, the response totals for each type and the tissue results for each person. To enumerate labeled binary response tables we assigned subsets of columns of the required size to each row, decrementing the remaining column totals. We discarded negative totals and retained only tables ending at zero \cite{miller}. We counted matched people $J$ and combined the two strata by convolution.
+
+Under independent binary responses with additive person and stratum-specific type effects on the log odds and no matching preference, the likelihood depends on the table only through the fixed margins. All feasible tables then have equal weight. Cross-type dependence could change these weights. The counts of feasible tables would remain the same.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Eligibility and sites & $J=0$ & $J=2$ & $J=3$ & $J=4$ & Observed tail & Min. tail\\
+\midrule
+Any site, 30 & 0 & 372 & 3,144 & 3,048 & 0.9433 & 0.4644\\
+Any site, 27 & 0 & 30 & 65 & 0 & 1 & 0.6842\\
+SCC only, 27 & 95 & 0 & 0 & 0 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 4}{Numbers of tables at each match count. No table yields one match. Tails are inclusive upper probabilities for enrichment at the observed and maximum possible counts.}
+
+For the 30 participants there are $547\times12=6{,}564$ tables. Even four matches give $3048/6564$. For the 27 with SCC genotyping the same $19\times5=95$ response tables apply under either specimen rule. Two is the minimum across all sites. Zero is the only outcome for carcinoma alone. A nonrandomized upper-tail test cannot reach 5\% in any row. This is a discrete test limit \cite{tarone}, specific to the statistic, margins and weighting rule. Conditioning on breadth removes information about whether someone responds at all.
+
+\newpage
+\heading{Does the choice of comparison change the answer?}
+\lead{Whole response profiles.} Fix who responds in each transplant stratum but exchange the complete four-type profiles uniformly among responders. This preserves cross-type patterns while allowing a person's response breadth to change. Only the nine transplant responders contribute possible matches. Seven profiles include HPV17. Write $C(n,k)$ for the number of ways to choose $k$ of $n$ people. The number of allocations in which $j$ of the four people with a tissue target receive HPV17 is
+\[
+ C(4,j)\,C(5,7-j),\qquad j\in\{2,3,4\}.
+\]
+The counts are 6, 20 and 10 out of 36. The observed upper tail becomes $30/36=0.8333$. Even four matches yield $10/36=0.2778$. Both comparisons lack resolution for enrichment, although they make different exchangeability assumptions.
+
+\lead{Unequal weights.} More generally, assume all $N$ states have positive weights and the largest is at most $G$ times the smallest. An event containing $k$ states has probability at least
+\[
+ \frac{k}{k+G(N-k)}.
+\]
+Giving every outside state $G$ times the weight of each inside state attains the bound. For four matches under fixed margins, $k=3048$ and $N=6564$. Even the most favorable reweighting requires $G\geq 19k/(N-k)\approx16.47$ to reach 0.05. For the observed three or more matches the corresponding ratio is 316.26. These numbers describe sensitivity to the weighting assumption. They are not estimated biological effects.
+
+\lead{How large a preference fits?} Give a table with $j$ matches relative weight $r^j$, $r>0$. The any-site masses at two, three and four matches are then proportional to $372$, $3144r$ and $3048r^2$. For three observed matches, the likelihood is maximized when the two endpoint masses are equal. This gives $\widehat r=\sqrt{372/3048}=0.349$. Inverting the inclusive tails $P_r(J\geq3)=0.025$ and $P_r(J\leq3)=0.025$ gives a conservative central 95\% interval from 0.0030 to 40.35.
+
+\keyline{\textbf{Interpretation.} Strong enrichment and strong depletion remain compatible with the observations under this model. The parameter describes how tables are weighted per additional match. It cannot estimate a person's risk of cancer. The constant carcinoma count supplies no information about this parameter.}
+
+\newpage
+\heading{What would distinguish antiviral memory?}
+The Swiss data establish an ordering of measured responses before diagnosis. Gasser et al.\ also compared four cytomegalovirus-positive cases and four positive controls (Results, paragraph beginning \emph{Aiming at distinguishing}) \cite{gasser}. Their median cytomegalovirus responses were 540 and 280 spot-forming cells per million peripheral blood mononuclear cells, respectively. Detectable responses weigh against a complete loss of antiviral function. With four per group, the comparison cannot establish equivalence or exclude broader immune differences or effects of occult disease.
+
+In the skin study a blood response may reflect prior exposure without access to abnormal epithelium. Viral DNA alone does not establish antigen presentation. Bystander virus-reactive T cells in human tumors \cite{simoni} and exclusion of T cells from dysplastic epithelium in a different HPV setting \cite{trimble} illustrate these distinctions. Neither supplies a direct estimate for this skin cohort.
+
+\lead{A measurement counterexample.} Even a stronger association with a matched response can arise through unequal precision. In a hypothetical study let $U,V,W$ be centered independent variables of unit variance. True matched and unrelated responses are $U+V$ and $U+W$. Let growth be $-U$ plus independent noise. Neither specific component affects growth. Add independent measurement errors of variances 0.25 and 2 to the respective responses, independent of the true quantities. The two population regression slopes solve
+\[
+ 2.25 b_M+b_U=-1,\qquad b_M+4 b_U=-1.
+\]
+The matched and unrelated slopes are $-0.375$ and $-0.15625$, respectively. The matched slope appears more protective by 0.21875 in these units. Reversing the error variances reverses the difference. With perfect measurements both slopes are $-1/3$. This illustration uses assumed quantities throughout.
+
+\lead{A more discriminating comparison.} Evidence for surveillance would link a pre-existing local response to the subsequent fate of the same abnormal lineage. A stronger association for a matched viral antigen than for comparably reliable unrelated responses would support specificity. Similar associations would favor a broader explanation. Reporting the number of informative people, the attainable range of match counts and the effect of conditioning would show whether those alternatives could be distinguished.
+
+\newpage
+\heading{Scope and reproducibility}
+Both analyses are exploratory. These selected populations differ in immune status, cancer history and timing of measurement. We estimate neither a pooled effect nor a population risk.
+
+\lead{Data and ethics.} We used published measurements and enrolled no participants. The software includes aggregate inputs. For sets with two controls, their mean and minimum determine both fractions. No participant codes, clinical ranks or specimen tables are distributed.
+
+\lead{Software versions.} The archived software \cite{software} corresponds to \texttt{4513ae101ac6}. Version 1 used the later verifier at \texttt{d342b4e93b64}. The version 2 analysis at \texttt{386a19f07621} contains the additional checks and tables. The source record lists full identifiers, input hashes, software versions, command results and comparisons with the previous outputs.
+
+\lead{Reconstructing Table 4.} Breadth and opportunities list numbers of people with one, two or three positive responses, in that order. None responded to four types. Zero-response rows are fixed. For carcinoma alone all opportunities are zero.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Stratum & People & Breadth & Opportunities & Types 8, 17, 49, 98\\
+\midrule
+All sites, transplant & 24 & 5, 3, 1 & 1, 2, 1 & 2, 7, 1, 4\\
+All sites, other & 6 & 3, 1, 0 & 0, 0, 0 & 1, 2, 2, 0\\
+SCC tested, transplant & 22 & 4, 3, 0 & 1, 2, 0 & 1, 6, 0, 3\\
+SCC tested, other & 5 & 2, 1, 0 & 0, 0, 0 & 1, 2, 1, 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\legend{Table 5}{Response margins and matching opportunities derived from Oh et al.\ \cite{oh}. Every opportunity involves only HPV17 as a tissue target.}
+
+\lead{Independent checks.} A standard-library program checks the set summaries and counts the HPV tables by assigning columns instead of rows. The two-cohort source check reconstructs clinical ranks, assignments, assay counts and specimen eligibility from the two articles and Gasser's Table S2. It runs without the unrelated spatial dataset. Original access and reuse terms apply.
+
+\keyline{\textbf{Conclusion.} The EBV response fractions separated cases from controls in all six sets. The HPV data allowed no carcinoma match. Neither observation establishes that antiviral memory prevented cancer.}
+
+\newpage
+\heading{Research disclosures}
+{\small
+\lead{Authorship and interests.} Tom Maciejewski framed the question about antiviral memory and directed the scope of this secondary analysis. He is the founding editor of certXiv. He reports no external funding for this work and no other competing interests.
+
+\lead{AI assistance.} OpenAI ChatGPT and Codex assisted with literature searches, data extraction, statistical design, programming, tests, writing and revision. The automated review of \href{https://certxiv.org/abs/certxiv:2612.00088v1}{version 1} informed these revisions. The computational checks do not constitute human peer review.
+}
+{\footnotesize\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}
+\setlength{\parskip}{0pt}
+\bibitem{son} Son HG, Ha DT, Xia Y, et al. Commensal papillomavirus immunity preserves the homeostasis of highly mutated normal skin. \emph{Cancer Cell} 43, 36--48.e10 (2025). \href{https://doi.org/10.1016/j.ccell.2024.11.013}{\texttt{10.1016/j.ccell.2024.11.013}}.
+\bibitem{piriou} Piriou E, van Dort K, Nanlohy NM, et al. Loss of EBNA1-specific memory CD4+ and CD8+ T cells in HIV-infected patients progressing to AIDS-related non-Hodgkin lymphoma. \emph{Blood} 106, 3166--74 (2005). \href{https://doi.org/10.1182/blood-2005-01-0432}{\texttt{10.1182/blood-2005-01-0432}}.
+\bibitem{gasser} Gasser O, Bihl FK, Wolbers M, et al. HIV patients developing primary CNS lymphoma lack EBV-specific CD4+ T cell function irrespective of absolute CD4+ T cell counts. \emph{PLoS Med} 4, e96 (2007). \href{https://doi.org/10.1371/journal.pmed.0040096}{\texttt{10.1371/journal.pmed.0040096}}.
+\bibitem{oh} Oh CC, Tham C, Hamis NZ, et al. Human papillomavirus E6/7 specific T-cell responses among Asian individuals with cutaneous squamous cell carcinoma. \emph{JID Innov} 6, 100526 (2026). \href{https://doi.org/10.1016/j.xjidi.2026.100526}{\texttt{10.1016/j.xjidi.2026.100526}}.
+\bibitem{mehta} Mehta CR, Patel NR. Exact logistic regression: Theory and examples. \emph{Statistics in Medicine} 14, 2143--2160 (1995). \href{https://doi.org/10.1002/sim.4780141908}{\texttt{10.1002/sim.4780141908}}.
+\bibitem{miller} Miller JW, Harrison MT. Exact sampling and counting for fixed-margin matrices. \emph{The Annals of Statistics} 41, 1569--1592 (2013). \href{https://doi.org/10.1214/13-AOS1131}{\texttt{10.1214/13-AOS1131}}.
+\bibitem{tarone} Tarone RE. A modified Bonferroni method for discrete data. \emph{Biometrics} 46, 515--522 (1990). \href{https://doi.org/10.2307/2531456}{\texttt{10.2307/2531456}}.
+\bibitem{simoni} Simoni Y, Becht E, Fehlings M, et al. Bystander CD8+ T cells are abundant and phenotypically distinct in human tumour infiltrates. \emph{Nature} 557, 575--579 (2018). \href{https://doi.org/10.1038/s41586-018-0130-2}{\texttt{10.1038/s41586-018-0130-2}}.
+\bibitem{trimble} Trimble CL, Clark RA, Thoburn C, et al. Human papillomavirus 16-associated cervical intraepithelial neoplasia in humans excludes CD8 T cells from dysplastic epithelium. \emph{J Immunol} 185, 7107--14 (2010). \href{https://doi.org/10.4049/jimmunol.1002756}{\texttt{10.4049/jimmunol.1002756}}.
+\bibitem{software} Maciejewski T. Antiviral memory and cancer surveillance: software for matched and type-specific human evidence. \emph{Zenodo, software v1.0.0} (2026). \href{https://doi.org/10.5281/zenodo.25170279}{\texttt{10.5281/zenodo.25170279}}.
+\end{thebibliography}
+}
+\end{document}
