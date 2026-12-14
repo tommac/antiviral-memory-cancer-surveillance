@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" role="img" aria-labelledby="title desc">
+<title id="title">Possible HPV type matches</title><desc id="desc">Any tissue, response breadth and type frequencies fixed</desc>
+<rect width="880" height="318" rx="12" fill="#f6f9fb"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132e43">
+<text x="32" y="44" font-size="26" font-weight="bold">Possible HPV type matches</text>
+<text x="32" y="75" font-size="18" fill="#446478">Any tissue, response breadth and type frequencies fixed</text>
+<text x="32" y="122" font-size="18">2 matches</text>
+<rect x="243" y="104" width="511" height="24" rx="3" fill="#e0ebee"/>
+<rect x="243" y="104" width="54.31" height="24" rx="1" fill="#007768"/>
+<text x="844" y="122" text-anchor="end" font-size="19" font-weight="bold">372</text>
+<text x="32" y="174" font-size="18">3 matches (observed)</text>
+<rect x="243" y="156" width="511" height="24" rx="3" fill="#e0ebee"/>
+<rect x="243" y="156" width="459.02" height="24" rx="1" fill="#a44920"/>
+<text x="844" y="174" text-anchor="end" font-size="19" font-weight="bold">3,144</text>
+<text x="32" y="226" font-size="18">4 matches</text>
+<rect x="243" y="208" width="511" height="24" rx="3" fill="#e0ebee"/>
+<rect x="243" y="208" width="445.01" height="24" rx="1" fill="#007768"/>
+<text x="844" y="226" text-anchor="end" font-size="19" font-weight="bold">3,048</text>
+<text x="32" y="293" font-size="16" fill="#426077">Number of eligible tables  /  6,564 possible assignments</text></g></svg>

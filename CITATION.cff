@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the archived software version and the original studies listed in DATA.md."
+type: software
+title: "Antiviral memory and cancer surveillance: software for matched and type-specific human evidence"
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+version: "1.0.0"
+date-released: 2026-12-13
+doi: "10.5281/zenodo.25170279"
+repository-code: "https://github.com/tommac/antiviral-memory-cancer-surveillance"
+license: MIT
+keywords:
+  - cancer surveillance
+  - immunology
+  - reproducible research
+  - statistical software
