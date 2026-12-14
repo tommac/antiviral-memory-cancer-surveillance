@@ -1,0 +1,3 @@
+site,observed,possible_matches,tables,total,probability,upper_tail
+any_scc_tested,2,2,30,95,0.31578947,1
+any_scc_tested,2,3,65,95,0.68421053,0.68421053

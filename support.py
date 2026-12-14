@@ -98,6 +98,8 @@ def main(rebuild, analyze):
         print(files["results/visit_rates.csv"].strip())
         print(files["results/hpv_sites.csv"].strip())
         print(files["results/hpv.csv"].strip())
+        print("HPV Table 2 >10 counts from full Table 4:", data["hpv"]["full_counts"])
+        print(files["results/hpv_eligibility.csv"].strip())
     for path, s in files.items():
         dst = ROOT / path
         if opts.check:

@@ -6,10 +6,11 @@ from functools import lru_cache
 from itertools import combinations
 from math import prod
 
+from scipy.stats import binomtest
+
 from charts import count_plot
 from planning import scenarios
 from reliability import examples
-from scipy.stats import binomtest
 from sources import rebuild
 from support import main, table
 
@@ -111,7 +112,7 @@ def analyze(d):
         "case_rate control_rate gap_points", [[a, b, 100 * (b - a)]]
     )
     matches = []
-    for site in ["any", "scc"]:
+    for site in ["any", "scc", "any_scc_tested"]:
         rec = d["hpv"][site]
         dist = combined(rec["groups"])
         n = sum(dist.values())
@@ -129,8 +130,12 @@ def analyze(d):
                     sum(v for j, v in dist.items() if j >= k) / n,
                 ]
             )
+    fields = "site observed possible_matches tables total probability upper_tail"
     out["results/hpv.csv"] = table(
-        "site observed possible_matches tables total probability upper_tail", matches
+        fields, [r for r in matches if r[0] != "any_scc_tested"]
+    )
+    out["results/hpv_eligibility.csv"] = table(
+        fields, [r for r in matches if r[0] == "any_scc_tested"]
     )
     if "markers" in d:
         spatial = []

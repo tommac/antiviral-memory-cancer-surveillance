@@ -6,10 +6,11 @@ from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
+from scipy.stats import binom
+
 from planning import observed, thresholds
 from reproduce import clinical, combined, holm, margin_counts
-from scipy.stats import binom
-from sources import headers, panel, site_totals
+from sources import headers, panel, response_counts, site_totals
 from support import ROOT
 
 DATA = json.loads((ROOT / "data/summary.json").read_text())
@@ -37,6 +38,37 @@ class TestAnalysis(TestCase):
             swapped[i], swapped[j] = swapped[j], swapped[i]
             with self.assertRaises(ValueError):
                 headers(swapped)
+
+    def test_full_response_check(self):
+        types = ("8", "17", "49", "98")
+        groups = [("Transplant", 28, [2, 8, 1, 4]), ("Nontransplant", 10, [1, 2, 2, 0])]
+        rows = [
+            (label, [None] * 3, {t for t, n in zip(types, counts) if i < n})
+            for label, size, counts in groups
+            for i in range(size)
+        ]
+        table = [["", "OTR With SCC (n = 28)", "Non-OTR With SCC (n = 10)"]]
+        for k, t in enumerate(types):
+            table.extend(
+                [
+                    [f"HPV {t}, n (%)"],
+                    ["0 – 10", *[str(size - counts[k]) for _, size, counts in groups]],
+                    [">10", *[str(counts[k]) for _, _, counts in groups]],
+                ]
+            )
+        self.assertEqual(response_counts(table, rows), [g[2] for g in groups])
+        table[3][1] = "3"
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            response_counts(table, rows)
+        table[3][0] = ">=10"
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            response_counts(table, rows)
+
+    def test_eligible_any_site(self):
+        groups = DATA["hpv"]["any_scc_tested"]["groups"]
+        self.assertEqual(margin_counts(groups[0]), {2: 6, 3: 13})
+        self.assertEqual(margin_counts(groups[1]), {0: 5})
+        self.assertEqual(combined(groups), {2: 30, 3: 65})
 
     def test_site_denominators(self):
         rows = [

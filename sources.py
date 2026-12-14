@@ -12,6 +12,7 @@ import numpy as np
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 from scipy.stats import rankdata
+
 from support import source
 
 
@@ -217,6 +218,36 @@ def site_totals(rows, indices, require_scc=False):
     return [tested, target, responders, opportunities, matches]
 
 
+def response_counts(table, rows):
+    """Check Table 4's per-type counts against Table 2 before any exclusions."""
+    if len(table) != 13 or table[0][1:3] != [
+        "OTR With SCC (n = 28)",
+        "Non-OTR With SCC (n = 10)",
+    ]:
+        raise ValueError("Unexpected Table 2 group headers")
+    expected = [[2, 8, 1, 4], [1, 2, 2, 0]]
+    observed = []
+    for j, (group, size) in enumerate([("Transplant", 28), ("Nontransplant", 10)], 1):
+        reactive = [r for status, _, r in rows if status == group]
+        if len(reactive) != size:
+            raise ValueError("Unexpected Table 4 group size")
+        counts = []
+        for k, t in enumerate(TYPES):
+            label, low, high = table[1 + 3 * k : 4 + 3 * k]
+            if label[0] != f"HPV {t}, n (%)" or low[0] != "0 – 10" or high[0] != ">10":
+                raise ValueError("Unexpected type or threshold in Table 2")
+            count = sum(t in v for v in reactive)
+            if count != int(high[j].split()[0]) or size - count != int(
+                low[j].split()[0]
+            ):
+                raise ValueError("Tables 2 and 4 disagree on response counts")
+            counts.append(count)
+        observed.append(counts)
+    if observed != expected:
+        raise ValueError("Unexpected full-cohort response counts")
+    return observed
+
+
 def skin(folder):
     html = BeautifulSoup((folder / "oh.html").read_bytes(), "html.parser")
     tab = [
@@ -242,6 +273,18 @@ def skin(folder):
         rows.append((cells[1], list(map(panel, cells[3:6])), reactive))
     assert Counter(x[0] for x in rows) == {"Transplant": 28, "Nontransplant": 10}
 
+    matches = [
+        t
+        for t in html.select("article table")
+        if t.get_text(" ", strip=True).startswith("ELISpot Response (SFU/10")
+    ]
+    if len(matches) != 1:
+        raise ValueError("Expected one Table 2")
+    table2 = [
+        [c.get_text(" ", strip=True) for c in tr.select("td,th")]
+        for tr in matches[0].select("tr")
+    ]
+    full_counts = response_counts(table2, rows)
     sites = {
         name: site_totals(rows, [i])
         for i, name in enumerate(["scc", "wart", "eyebrow"])
@@ -251,8 +294,12 @@ def skin(folder):
     sites["any"] = site_totals(rows, range(3))
     assert sites["any_scc_tested"] == [27, 9, 10, 3, 2]
     assert sites["any"] == [30, 10, 13, 4, 3]
-    out = {"sites": sites}
-    for key, indices in [("any", [0, 1, 2]), ("scc", [0])]:
+    out = {"sites": sites, "full_counts": full_counts}
+    for key, indices in [
+        ("any", [0, 1, 2]),
+        ("scc", [0]),
+        ("any_scc_tested", [0, 1, 2]),
+    ]:
         blocks = []
         observed = 0
         for group in ["Transplant", "Nontransplant"]:
@@ -260,6 +307,8 @@ def skin(folder):
             opportunity = Counter()
             columns = Counter()
             for status, specimens, reactive in rows:
+                if key == "any_scc_tested" and specimens[0] is None:
+                    continue
                 tested = [specimens[i] for i in indices if specimens[i] is not None]
                 if group != status or not tested:
                     continue

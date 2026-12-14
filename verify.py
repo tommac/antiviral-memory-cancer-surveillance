@@ -69,10 +69,11 @@ class Check(TestCase):
             self.assertAlmostEqual(moments[k] / sum(mass.values()), target, places=10)
 
     def test_hpv(self):
-        records = results("hpv")
+        records = results("hpv") + results("hpv_eligibility")
         for key, expected, observed in [
             ("any", {2: 372, 3: 3144, 4: 3048}, 3),
             ("scc", {0: 95}, 0),
+            ("any_scc_tested", {2: 30, 3: 65}, 2),
         ]:
             hpv = DATA["hpv"][key]
             self.assertEqual(hpv["observed"], observed)
@@ -83,6 +84,7 @@ class Check(TestCase):
             self.assertEqual(counts, expected)
             rows = [r for r in records if r["site"] == key]
             self.assertEqual(len(rows), len(expected))
+            self.assertEqual({int(r["possible_matches"]) for r in rows}, set(expected))
             n = sum(counts.values())
             for r in rows:
                 k = int(r["possible_matches"])
@@ -92,6 +94,7 @@ class Check(TestCase):
                 )
                 tail = sum(m for j, m in counts.items() if j >= k) / n
                 self.assertAlmostEqual(float(r["upper_tail"]), tail)
+                self.assertAlmostEqual(float(r["probability"]), counts[k] / n)
                 self.assertGreater(tail, 0.05)
 
     def test_site_counts(self):
@@ -114,7 +117,15 @@ class Check(TestCase):
         self.assertEqual(observed["wart"], [10, 2, 4, 1, 1])
         self.assertEqual(observed["any_scc_tested"], [27, 9, 10, 3, 2])
         self.assertEqual(observed["any"], [30, 10, 13, 4, 3])
-        for key in ("scc", "any"):
+        self.assertEqual(DATA["hpv"]["full_counts"], [[2, 8, 1, 4], [1, 2, 2, 0]])
+        for scc, restricted in zip(
+            DATA["hpv"]["scc"]["groups"],
+            DATA["hpv"]["any_scc_tested"]["groups"],
+            strict=True,
+        ):
+            self.assertEqual(scc["breadth"], restricted["breadth"])
+            self.assertEqual(scc["totals"], restricted["totals"])
+        for key in ("scc", "any", "any_scc_tested"):
             groups = DATA["hpv"][key]["groups"]
             self.assertEqual(sum(sum(g["breadth"]) for g in groups), observed[key][0])
             self.assertEqual(
