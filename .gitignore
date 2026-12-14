@@ -31,3 +31,5 @@
 !/reliability.py
 !/results/reliability.csv
 !/verify.py
+!/results/ebv_sets.csv
+!/results/hpv_sites.csv

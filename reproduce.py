@@ -6,10 +6,11 @@ from functools import lru_cache
 from itertools import combinations
 from math import prod
 
+from scipy.stats import binomtest
+
 from charts import count_plot
 from planning import scenarios
 from reliability import examples
-from scipy.stats import binomtest
 from sources import rebuild
 from support import main, table
 
@@ -91,6 +92,17 @@ def clinical(e):
 def analyze(d):
     e = d["ebv"]
     out = {}
+    out["results/ebv_sets.csv"] = table(
+        "size case_fraction min_control_fraction mean_control_fraction",
+        e["set_summaries"],
+    )
+    out["results/hpv_sites.csv"] = table(
+        "site tested panel_dna responders opportunities matches",
+        [
+            [k, *d["hpv"]["sites"][k]]
+            for k in ("scc", "wart", "eyebrow", "any_scc_tested", "any")
+        ],
+    )
     rows = clinical(e)
     out["results/ebv.csv"] = table(
         "sets score preserve directional_tail assignments doubled_p", rows
@@ -121,22 +133,24 @@ def analyze(d):
     out["results/hpv.csv"] = table(
         "site observed possible_matches tables total probability upper_tail", matches
     )
-    spatial = []
-    for method in ["Q3", "rescaled"]:
-        records = d["markers"][method]
-        ps = [
-            binomtest(p, p + q).pvalue if p + q else 1
-            for marker, p, q, t, equal in records
-        ]
-        for rec, p, adjusted in zip(records, ps, holm(ps)):
-            spatial.append([method, *rec, p, adjusted])
-    out["results/spatial.csv"] = table(
-        "scale marker higher lower ties lower_with_identical_QC sign_p holm_p", spatial
-    )
-    out["results/design.csv"] = table(
-        "assumed_OR discordance error observed_OR pairs_for_80pct power_at_threshold",
-        scenarios(),
-    )
+    if "markers" in d:
+        spatial = []
+        for method in ["Q3", "rescaled"]:
+            records = d["markers"][method]
+            ps = [
+                binomtest(p, p + q).pvalue if p + q else 1
+                for marker, p, q, t, equal in records
+            ]
+            for rec, p, adjusted in zip(records, ps, holm(ps)):
+                spatial.append([method, *rec, p, adjusted])
+        out["results/spatial.csv"] = table(
+            "scale marker higher lower ties lower_with_identical_QC sign_p holm_p",
+            spatial,
+        )
+        out["results/design.csv"] = table(
+            "assumed_OR discordance error observed_OR pairs_for_80pct power_at_threshold",
+            scenarios(),
+        )
     out["figures/type_matches.svg"] = count_plot(
         "Possible HPV type matches",
         "Any tissue, response breadth and type frequencies fixed",

@@ -6,15 +6,51 @@ from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
+from scipy.stats import binom
+
 from planning import observed, thresholds
 from reproduce import clinical, combined, holm, margin_counts
-from scipy.stats import binom
+from sources import headers, panel, site_totals
 from support import ROOT
 
 DATA = json.loads((ROOT / "data/summary.json").read_text())
 
 
 class TestAnalysis(TestCase):
+    def test_genotypes(self):
+        self.assertIsNone(panel("NA"))
+        self.assertEqual(panel("0"), set())
+        self.assertEqual(panel("A3,G4"), set())
+        self.assertEqual(panel("B17 B23,B98"), {"17", "98"})
+        for invalid in ("", "NA,B8", "0,B8", "b17", "B17,B999", "B8,B8", "B8 B17"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                panel(invalid)
+
+    def test_specimen_order(self):
+        h = ["subject", "Is the Patient Transplant or Nontransplant?", "group"]
+        h.extend(
+            "HPV Genotype in " + s for s in ("Skin SCC", "Skin Wart", "Eyebrow Hair")
+        )
+        h.extend(f"T Cell ELISpot SFU/10 6 (HPV {n} E6/E7)" for n in (8, 17, 49, 98))
+        headers(h)
+        for i, j in ((3, 4), (4, 5), (6, 7), (8, 9)):
+            swapped = h.copy()
+            swapped[i], swapped[j] = swapped[j], swapped[i]
+            with self.assertRaises(ValueError):
+                headers(swapped)
+
+    def test_site_denominators(self):
+        rows = [
+            ("Transplant", [set(), {"17"}, {"17"}], {"17"}),
+            ("Transplant", [None, {"17"}, None], {"17"}),
+            ("Nontransplant", [None, None, None], {"8"}),
+        ]
+        self.assertEqual(site_totals(rows, [0]), [1, 0, 1, 0, 0])
+        self.assertEqual(site_totals(rows, [0, 1, 2]), [2, 2, 2, 2, 2])
+        self.assertEqual(
+            site_totals(rows, [0, 1, 2], require_scc=True), [1, 1, 1, 1, 1]
+        )
+
     def test_matched_tail(self):
         rows = clinical(DATA["ebv"])
         self.assertEqual(rows[0][3:5], [8, 4**4 * 3**2])

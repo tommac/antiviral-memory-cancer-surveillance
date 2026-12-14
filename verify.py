@@ -11,6 +11,7 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import prod
 from pathlib import Path
+from statistics import mean
 from unittest import TestCase, main
 
 ROOT = Path(__file__).resolve().parent
@@ -73,6 +74,67 @@ class Check(TestCase):
                 tail = sum(m for j, m in counts.items() if j >= k) / n
                 self.assertAlmostEqual(float(r["upper_tail"]), tail)
                 self.assertGreater(tail, 0.05)
+
+    def test_site_counts(self):
+        observed = {
+            r["site"]: [
+                int(r[k])
+                for k in (
+                    "tested",
+                    "panel_dna",
+                    "responders",
+                    "opportunities",
+                    "matches",
+                )
+            ]
+            for r in results("hpv_sites")
+        }
+        self.assertEqual(observed, DATA["hpv"]["sites"])
+        self.assertEqual(observed["scc"], [27, 2, 10, 0, 0])
+        self.assertEqual(observed["eyebrow"], [24, 7, 13, 3, 2])
+        self.assertEqual(observed["wart"], [10, 2, 4, 1, 1])
+        self.assertEqual(observed["any_scc_tested"], [27, 9, 10, 3, 2])
+        self.assertEqual(observed["any"], [30, 10, 13, 4, 3])
+        for key in ("scc", "any"):
+            groups = DATA["hpv"][key]["groups"]
+            self.assertEqual(sum(sum(g["breadth"]) for g in groups), observed[key][0])
+            self.assertEqual(
+                sum(sum(g["breadth"][1:]) for g in groups), observed[key][2]
+            )
+            self.assertEqual(
+                sum(sum(g["opportunities"]) for g in groups), observed[key][3]
+            )
+            self.assertEqual(DATA["hpv"][key]["observed"], observed[key][4])
+
+    def test_set_contrasts(self):
+        e = DATA["ebv"]
+        sets = results("ebv_sets")
+        self.assertEqual(
+            [
+                [
+                    int(r["size"]),
+                    r["case_fraction"],
+                    r["min_control_fraction"],
+                    r["mean_control_fraction"],
+                ]
+                for r in sets
+            ],
+            e["set_summaries"],
+        )
+        sizes = [int(r["size"]) for r in sets]
+        self.assertEqual(sorted(sizes), e["sizes"])
+        cases = [Fraction(r["case_fraction"]) for r in sets]
+        lows = [Fraction(r["min_control_fraction"]) for r in sets]
+        controls = [Fraction(r["mean_control_fraction"]) for r in sets]
+        self.assertEqual(sum(c > 0 for c in cases), 1)
+        self.assertEqual(mean(cases), Fraction(1, 54))
+        self.assertEqual(mean(controls), Fraction(4781, 5940))
+        self.assertEqual(mean(cases), Fraction(e["case_rate"]))
+        self.assertEqual(mean(controls), Fraction(e["control_rate"]))
+        # Each alternative strictly increases case sum and reduces the gap.
+        for n, c, lo, avg in zip(sizes, cases, lows, controls, strict=True):
+            self.assertTrue(0 <= c < lo <= avg <= 1)
+            self.assertGreater(Fraction(n, n - 1) * (lo - c), 0)
 
     def test_matched_sets(self):
         e = DATA["ebv"]
