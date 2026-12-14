@@ -39,3 +39,7 @@ For **source-level reproduction**, follow [DATA.md](DATA.md) to obtain the origi
 Please cite [this software version](https://doi.org/10.5281/zenodo.25170279) and the relevant original studies by [Gasser et al.](https://doi.org/10.1371/journal.pmed.0040096), [Oh et al.](https://doi.org/10.1016/j.xjidi.2026.100526) and [Gim et al.](https://doi.org/10.1111/exd.70125). See [CITATION.cff](CITATION.cff).
 
 The [MIT license](LICENSE) applies to original code. Original analyses and graphics have separate terms. AI tools assisted with literature review, coding, statistical analysis, tests and documentation. This software is exploratory, with no claim of clinical validation or external peer review.
+
+## Offline journal check
+
+On the main branch, run `python -S -B verify.py` with Python 3.12 and its standard library. This independent check enumerates the HPV tables by columns and checks the EBV tail probabilities and rate difference from grouped inputs. The archived v1.0.0 calculation enumerates the HPV tables by rows. Recovering the EBV rank restrictions and checking the source tables requires the separate source-level run described above.
