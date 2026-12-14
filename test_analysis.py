@@ -6,10 +6,9 @@ from itertools import combinations, product
 from unittest import TestCase
 
 import numpy as np
-from scipy.stats import binom
-
 from planning import observed, thresholds
 from reproduce import clinical, combined, holm, margin_counts
+from scipy.stats import binom
 from sources import headers, panel, site_totals
 from support import ROOT
 
@@ -114,3 +113,24 @@ class TestAnalysis(TestCase):
                 self.assertAlmostEqual(
                     float(r["repeat_gap"]), float(r["imposed_effect"])
                 )
+
+
+class TestConditionalModels(TestCase):
+    def test_reweighting(self):
+        from resolution import ratio_for_tail
+
+        gamma = ratio_for_tail(36, 10)
+        self.assertAlmostEqual(10 / (10 + 26 * gamma), 0.05)
+        with self.assertRaises(ValueError):
+            ratio_for_tail(95, 95)
+
+    def test_profile_permutation(self):
+        from resolution import responders
+
+        g = DATA["hpv"]["any"]["groups"][0]
+        # Choose the two responders lacking HPV17 among nine, with the first
+        # four positions as opportunities. Row order has no effect.
+        expected = Counter(
+            4 - len(set(cols) & set(range(4))) for cols in combinations(range(9), 2)
+        )
+        self.assertEqual(responders(g), expected)

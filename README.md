@@ -28,9 +28,9 @@ python3.12 -m venv .venv
 .venv/bin/python reproduce.py --check
 ```
 
-The default check uses grouped statistics and synthetic scenarios. It verifies eight CSV files and two SVG figures in memory. Omit `--check` to write them. No network is needed after installing dependencies.
+The default check uses grouped statistics and synthetic scenarios. It verifies ten CSV files and two SVG figures in memory. Omit `--check` to write them. No network is needed after installing dependencies.
 
-To verify only the two manuscript cohorts and the synthetic reliability example, run the following with the three files listed under Gasser and Oh in [DATA.md](DATA.md). No spatial workbook is needed. This compares six CSVs and two figures. The additional [matched-set](results/ebv_sets.csv) and [specimen](results/hpv_sites.csv) tables report the inputs to the manuscript contrasts.
+To verify only the two manuscript cohorts and the synthetic reliability example, run the following with the three files listed under Gasser and Oh in [DATA.md](DATA.md). No spatial workbook is needed. This compares eight CSVs and two figures. The additional [matched-set](results/ebv_sets.csv) and [specimen](results/hpv_sites.csv) tables report the inputs to the manuscript contrasts.
 
 ```sh
 .venv/bin/python reproduce.py --check --paper --sources /path/to/source-directory
@@ -53,3 +53,5 @@ The [MIT license](LICENSE) applies to original code. Original analyses and graph
 ## Offline journal check
 
 Run `python -S -B verify.py` with Python 3.12 and its standard library. This independent check enumerates the HPV tables by columns and checks the EBV tail probabilities and rate difference from grouped inputs. The archived v1.0.0 calculation enumerates the HPV tables by rows. Recovering the EBV rank restrictions and checking the source tables requires the separate source-level run described above.
+
+Both modes also reconstruct the [profile permutation and weight limits](results/opportunity.csv) and [matching preference interval](results/match_tilt.csv). The latter quantifies uncertainty in blood-to-tissue correspondence under one model. It has no interpretation as cancer risk.

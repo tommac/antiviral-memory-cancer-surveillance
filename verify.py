@@ -49,6 +49,25 @@ def enumerate_columns(group):
 
 
 class Check(TestCase):
+    def test_resolution(self):
+        from resolution import check, limits, ratio_for_tail, responders
+
+        check()
+        group = DATA["hpv"]["any"]["groups"][0]
+        self.assertEqual(responders(group), {2: 6, 3: 20, 4: 10})
+        self.assertEqual(ratio_for_tail(6564, 3048), Fraction(4826, 293))
+        self.assertEqual(ratio_for_tail(6564, 6192), Fraction(9804, 31))
+        counts = {2: 372, 3: 3144, 4: 3048}
+        mle, lo, hi = limits(counts)
+        for r, k, target in [(mle, 0, 3), (lo, 1, 0.025), (hi, 2, 0.025)]:
+            mass = {j: m * r**j for j, m in counts.items()}
+            moments = [
+                sum(j * v for j, v in mass.items()),
+                mass[3] + mass[4],
+                mass[2] + mass[3],
+            ]
+            self.assertAlmostEqual(moments[k] / sum(mass.values()), target, places=10)
+
     def test_hpv(self):
         records = results("hpv")
         for key, expected, observed in [

@@ -75,6 +75,13 @@ def main(rebuild, analyze):
         print("Source-level reconstruction matched.")
         data = fresh
     files = analyze(data)
+    from resolution import report
+
+    for name, content in report(data, files["results/hpv.csv"]).items():
+        files["results/" + name] = content
+    if opts.check:
+        print(files["results/opportunity.csv"].strip())
+        print(files["results/match_tilt.csv"].strip())
     if opts.check:
         print(
             "EBV sets (size, case, control min, control mean):",

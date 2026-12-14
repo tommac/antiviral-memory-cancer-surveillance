@@ -12,7 +12,6 @@ import numpy as np
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 from scipy.stats import rankdata
-
 from support import source
 
 

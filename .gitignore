@@ -33,3 +33,6 @@
 !/verify.py
 !/results/ebv_sets.csv
 !/results/hpv_sites.csv
+!/resolution.py
+!/results/opportunity.csv
+!/results/match_tilt.csv

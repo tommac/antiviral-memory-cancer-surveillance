@@ -6,11 +6,10 @@ from functools import lru_cache
 from itertools import combinations
 from math import prod
 
-from scipy.stats import binomtest
-
 from charts import count_plot
 from planning import scenarios
 from reliability import examples
+from scipy.stats import binomtest
 from sources import rebuild
 from support import main, table
 
